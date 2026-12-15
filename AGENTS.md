@@ -1,0 +1,13 @@
+# CuPortal development
+- Build an independent COMSATS Attock academic project with five role-specific mobile portals.
+- Keep Expo SDK 58, JavaScript, React Navigation and Expo Go-compatible modules. Explain any SDK change.
+- Use Firebase Auth, Firestore and optional Realtime Database on Spark. Do not use Firebase Storage, paid functions or billing.
+- Treat authenticated identity, verified email and admin-controlled authorization as separate checks. Students require the exact cuiatk.edu.pk domain and an authorized academic profile.
+- Keep the owner-approved demo exception restricted to the five pinned identities and the isolated academic namespace. Generate deployment rules with `npm.cmd run rules:build` before deploying changes.
+- Keep privileged credentials in trusted local scripts. Never ship service-account keys, real passwords or private configuration.
+- Scope records to enrollments, teaching assignments and department membership. Enforce locks in server rules, validate data and default to denying access.
+- Support honest error, loading and empty states. Display statistics from stored data and label fictional demonstrations and estimates.
+- Keep shared components, services and rules readable. Preserve the light/dark design system and accessibility.
+- Run local checks, report verification gaps, update plan.md, and keep the source archive free of secrets and build output.
+- Use only emulator demo seeding unless the owner explicitly authorizes a live data operation. Do not access unrelated projects or change system security settings.
+- Use an explicit `--project cuportal-eb37e` for any authorized live Firebase CLI operation. Require authenticated access for the campus board. Keep the workspace-specific `.env.local` out of the archive.

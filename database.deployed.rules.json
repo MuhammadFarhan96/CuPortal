@@ -1,0 +1,42 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "campus": {
+      "announcements": {
+        ".read": "auth != null && auth.token.email_verified === true && auth.token.cuportalDemo !== true && root.child('campusAccess').child(auth.uid).val() === auth.token.email",
+        "$id": {
+          ".write": "auth != null && auth.token.email_verified === true && auth.token.cuportalDemo !== true && auth.token.campusAdmin === true && root.child('campusAccess').child(auth.uid).val() === auth.token.email",
+          ".validate": "newData.hasChildren(['title', 'body', 'at']) && newData.child('title').isString() && newData.child('title').val().length > 0 && newData.child('title').val().length <= 100 && newData.child('body').isString() && newData.child('body').val().length > 0 && newData.child('body').val().length <= 600 && newData.child('at').isNumber()",
+          "$other": {
+            ".validate": "$other === 'title' || $other === 'body' || $other === 'at'"
+          }
+        }
+      }
+    },
+    "campusAccess": {
+      "$uid": {
+        ".write": "auth != null && auth.token.email_verified === true && auth.token.cuportalDemo !== true && auth.token.campusAdmin === true && root.child('campusAccess').child(auth.uid).val() === auth.token.email",
+        ".validate": "newData.isString() && newData.val().length <= 254 && newData.val().matches(/^[^@ ]+@[^@ ]+[.][^@ ]+$/)"
+      }
+    },
+    "demoCampus": {
+      "announcements": {
+        ".read": "auth != null && auth.token.cuportalDemo === true && ((auth.uid === 'cuportal-demo-admin' && auth.token.cuportalDemoRole === 'admin' && auth.token.email === 'admin@example.test') || (auth.uid === 'cuportal-demo-exam' && auth.token.cuportalDemoRole === 'exam' && auth.token.email === 'exam@example.test') || (auth.uid === 'cuportal-demo-departmentHead' && auth.token.cuportalDemoRole === 'departmentHead' && auth.token.email === 'head@example.test') || (auth.uid === 'cuportal-demo-faculty' && auth.token.cuportalDemoRole === 'faculty' && auth.token.email === 'faculty@example.test') || (auth.token.cuportalDemoProfileUid === 'cuportal-demo-student' && auth.token.cuportalDemoRole === 'student' && auth.token.email === 'fa24-bcs-018@cuiatk.edu.pk')) && root.child('demoCampusAccess').child(auth.token.cuportalDemoRole === 'student' ? auth.token.cuportalDemoProfileUid : auth.uid).val() === auth.token.email",
+        "$id": {
+          ".write": "auth != null && auth.token.cuportalDemo === true && ((auth.uid === 'cuportal-demo-admin' && auth.token.cuportalDemoRole === 'admin' && auth.token.email === 'admin@example.test') || (auth.uid === 'cuportal-demo-exam' && auth.token.cuportalDemoRole === 'exam' && auth.token.email === 'exam@example.test') || (auth.uid === 'cuportal-demo-departmentHead' && auth.token.cuportalDemoRole === 'departmentHead' && auth.token.email === 'head@example.test') || (auth.uid === 'cuportal-demo-faculty' && auth.token.cuportalDemoRole === 'faculty' && auth.token.email === 'faculty@example.test') || (auth.token.cuportalDemoProfileUid === 'cuportal-demo-student' && auth.token.cuportalDemoRole === 'student' && auth.token.email === 'fa24-bcs-018@cuiatk.edu.pk')) && auth.token.cuportalDemoRole === 'admin' && root.child('demoCampusAccess').child(auth.token.cuportalDemoRole === 'student' ? auth.token.cuportalDemoProfileUid : auth.uid).val() === auth.token.email",
+          ".validate": "newData.hasChildren(['title', 'body', 'at']) && newData.child('title').isString() && newData.child('title').val().length > 0 && newData.child('title').val().length <= 100 && newData.child('body').isString() && newData.child('body').val().length > 0 && newData.child('body').val().length <= 600 && newData.child('at').isNumber()",
+          "$other": {
+            ".validate": "$other === 'title' || $other === 'body' || $other === 'at'"
+          }
+        }
+      }
+    },
+    "demoCampusAccess": {
+      "$uid": {
+        ".write": "auth != null && auth.token.cuportalDemo === true && ((auth.uid === 'cuportal-demo-admin' && auth.token.cuportalDemoRole === 'admin' && auth.token.email === 'admin@example.test') || (auth.uid === 'cuportal-demo-exam' && auth.token.cuportalDemoRole === 'exam' && auth.token.email === 'exam@example.test') || (auth.uid === 'cuportal-demo-departmentHead' && auth.token.cuportalDemoRole === 'departmentHead' && auth.token.email === 'head@example.test') || (auth.uid === 'cuportal-demo-faculty' && auth.token.cuportalDemoRole === 'faculty' && auth.token.email === 'faculty@example.test') || (auth.token.cuportalDemoProfileUid === 'cuportal-demo-student' && auth.token.cuportalDemoRole === 'student' && auth.token.email === 'fa24-bcs-018@cuiatk.edu.pk')) && auth.token.cuportalDemoRole === 'admin' && root.child('demoCampusAccess').child(auth.token.cuportalDemoRole === 'student' ? auth.token.cuportalDemoProfileUid : auth.uid).val() === auth.token.email",
+        ".validate": "newData.isString() && newData.val().length <= 254 && newData.val().matches(/^[^@ ]+@[^@ ]+[.][^@ ]+$/)"
+      }
+    }
+  }
+}

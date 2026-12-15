@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "CuPortal",
+    "slug": "cuportal",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "pk.cuportal.academic",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "pk.cuportal.academic",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/splash.png",
+        "backgroundColor": "#101D3B"
+      }
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#101D3B",
+          "imageWidth": 180
+        }
+      ],
+      "expo-secure-store"
+    ]
+  }
+}
